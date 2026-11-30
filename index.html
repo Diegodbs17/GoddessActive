@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goddess Active Espagne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a campaign plan read by Diego and shared with the client
+   IDEA the brand's own campaign book: black and gold of Goddess Active, court blue for video, gold for statics
+   PICTURE the five ads of the test, mocked up with the real Daphné photos, as a row of phones and feed posts
+   COLOUR white or near-black ground, ink, court blue #1d56c2, logo gold #8a6a1f, Daphné lila as support
+   TYPE Manrope 800 for titles + Inter for text
+   LAYOUT tabs like the reference page; laptop: wide sections with tables; phone: one column, the mockups scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--panel:light-dark(#f6f6f3,#1b1b1f);--panel2:light-dark(#eeede7,#24242a);--line:light-dark(#e2e1da,#303036);--ink:light-dark(#151515,#f2f2f0);--muted:light-dark(#5b5b57,#a7a7ad);--blue:light-dark(#1d56c2,#7ea4ff);--blue-bg:light-dark(#e7eefc,#18233d);--gold:light-dark(#86661c,#dcb763);--gold-bg:light-dark(#f8f1df,#2d2617);--lila:light-dark(#6a4fb3,#bca7f2);--green:light-dark(#1d7448,#62d394);--green-bg:light-dark(#e5f4ec,#14291e);--red:light-dark(#b3261e,#ff8f86)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+h2{font-size:clamp(24px,3vw,30px);margin:44px 0 14px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+body>header{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px}
+.brand h1{font-size:clamp(30px,4vw,42px)}
+.brand p{color:var(--muted);margin:2px 0 0}
+.toggle{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--muted);font:500 16px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.sw{width:50px;height:28px;border-radius:20px;background:var(--panel2);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.toggle[aria-checked=true] .sw{background:var(--blue)}
+.toggle[aria-checked=true] .sw::after{left:25px}
+.toggle:focus-visible,.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+.tabs a{flex:none;padding:14px 16px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
+@media(min-width:900px){body>header{position:sticky;top:-86px;background:var(--bg);z-index:5}}
+main{padding-bottom:64px}
+section.tab{display:none;padding-top:26px}
+section.tab.on{display:block}
+.lede{color:var(--muted);font-size:17px;max-width:72ch}
+.brief{border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--panel);border-radius:12px;padding:18px 22px;margin:18px 0 8px;font-size:17px;max-width:980px}
+.brief b{color:var(--ink)}
+ul.facts{padding-left:20px;margin:0;max-width:980px}
+ul.facts li{margin-bottom:10px}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--muted);font-size:15px;margin-top:10px;max-width:980px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px}
+.card p:last-child{margin:0}
+.warn{border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--gold-bg);border-radius:12px;padding:16px 20px;margin-top:14px}
+.warn h3{color:var(--gold)}
+.warn ul{margin:0;padding-left:20px}
+.warn li{margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:var(--green-bg);color:var(--green);font-weight:700;font-size:14px}
+.fmt{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.fmt.v{background:var(--blue-bg);color:var(--blue)}
+.fmt.s{background:var(--gold-bg);color:var(--gold)}
+/* mockups */
+.adsbar{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 10px;flex-wrap:wrap}
+.adsbar h2{margin:0}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.ads{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;align-items:flex-start}
+.ad{flex:none;scroll-snap-align:start;margin:0}
+.ad figcaption{margin-top:10px;font-size:15px}
+.ad figcaption b{display:block}
+.scr{position:relative;width:210px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;border:1px solid var(--line);color:#fff;font-family:Inter,sans-serif}
+.scr.feed{width:298px;aspect-ratio:4/5;border-radius:12px}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.half{position:absolute;left:0;right:0;overflow:hidden}
+.q{position:absolute;width:50%;height:50%;overflow:hidden;border:1px solid #fff}
+.refv{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block;margin-bottom:10px}
+.insp{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.insp p{margin:0 0 8px}
+.col{position:absolute;top:0;bottom:0;overflow:hidden}
+.lab{position:absolute;left:10px;padding:3px 9px;border-radius:6px;background:#fff;color:#111;font-weight:700;font-size:13px}
+.cap{position:absolute;left:12px;right:12px;font:800 17px/1.15 Manrope,sans-serif;text-shadow:0 1px 8px #000b}
+.pill{position:absolute;padding:3px 8px;border-radius:12px;background:#fffffff2;color:#111;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 1px 4px #0005}
+.pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c9a24a;margin-right:6px;vertical-align:1px}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(transparent,#000c 35%);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.bar span{font-weight:700}
+.cta{background:#fff;color:#111;border-radius:6px;padding:4px 10px;font-weight:700}
+.band{position:absolute;left:0;right:0;background:#111;color:#fff;padding:9px 12px}
+.band.t{top:0;font:800 18px/1.15 Manrope,sans-serif}
+.band.t small{display:block;font:600 13px Inter,sans-serif;color:#dcb763;margin-top:2px}
+.band.b{bottom:0;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+/* schema */
+.camp{max-width:420px;margin:0 auto;border:2px solid var(--blue);border-radius:14px;padding:16px;text-align:center;background:var(--panel)}
+.camp b{display:block;font:800 24px Manrope,sans-serif}
+.camp span{color:var(--muted);font-size:15px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:26px;position:relative}
+.set{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);position:relative;display:flex;flex-direction:column;gap:8px}
+.set::before{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:2px solid var(--blue)}
+.set small{color:var(--muted);font-size:13px}
+.set b{font-family:Manrope,sans-serif;font-size:17px;line-height:1.2}
+.min{align-self:flex-start;background:var(--green-bg);color:var(--green);font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px}
+.pub{border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
+.pub.v{background:var(--blue-bg);color:var(--blue)}
+.pub.s{background:var(--gold-bg);color:var(--gold)}
+.angle{border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden}
+.angle>header{display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line);position:static}
+.angle>header h3{margin:0;font-size:18px}
+.angle .body{padding:16px 20px}
+.angle ul{margin:0 0 10px;padding-left:20px}
+.angle li{margin-bottom:6px}
+.hooks{border-top:1px solid var(--line);padding-top:10px}
+.hooks q{font-weight:600}
+.hooks i{color:var(--muted);font-style:normal}
+.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.bx{border-radius:10px;padding:14px;text-align:center;background:var(--green-bg);color:var(--green)}
+.bx b{display:block;font:800 24px Manrope,sans-serif}
+.bx.free{background:repeating-linear-gradient(135deg,var(--panel),var(--panel) 8px,var(--panel2) 8px,var(--panel2) 16px);color:var(--ink);border:1px dashed var(--muted)}
+.cal{list-style:none;margin:0;padding:0;border-left:3px solid var(--blue);max-width:980px}
+.cal li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:10px 0 10px 18px;border-bottom:1px solid var(--line)}
+.cal li b{font-family:Manrope,sans-serif}
+.go{background:none;border:0;color:var(--blue);font:500 16px Inter,sans-serif;cursor:pointer;padding:6px 0;text-align:left;min-height:36px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px 24px;border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--panel);max-width:980px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+.thumbs+small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:18px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.kpi b{display:block;font:800 clamp(24px,3vw,30px) Manrope,sans-serif;white-space:nowrap}
+.kpi span{color:var(--muted);font-size:15px}
+.trk input{width:6.2em;font:16px Inter,sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
+.trk td,.trk th{padding:8px 10px;white-space:nowrap}
+.v-keep{color:var(--green);font-weight:700}
+.v-cut{color:var(--red);font-weight:700}
+.v-wait{color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0 30px}
+@media(max-width:760px){.prod{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left;font-weight:600}}
+@media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><h1>Goddess Active</h1><p>Première campagne Meta · Espagne · ensemble Daphné</p></div>
+      <button class="toggle" id="theme" role="switch" aria-checked="false"><span>Mode sombre</span><span class="sw"></span></button>
+    </div>
+    <nav class="tabs" aria-label="Onglets">
+      <a href="#resume">Résumé</a>
+      <a href="#plan">Plan de campagne</a>
+      <a href="#production">Production</a>
+      <a href="#concurrents">Concurrents</a>
+      <a href="#reporting">Reporting</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ RÉSUMÉ ============ -->
+<section class="tab" id="t-resume">
+  <p class="lede">L'essentiel de nos recherches et du plan de la première campagne, sur une seule page. Le détail est dans l'onglet « Plan de campagne ».</p>
+  <div class="brief"><b>En bref :</b> en Espagne, la pub padel sur Meta est occupée par les revendeurs et les marques de raquettes. Presque personne ne parle aux joueuses de beauté. On lance l'ensemble Daphné avec <b>5 raisons d'acheter</b>, une pub par raison, à <b>50 € par jour pendant 14 jours</b>. Au bout de deux semaines, on garde les 2 angles qui vendent et on les décline.</div>
+
+  <div class="adsbar">
+    <h2>Les 5 pubs du test</h2>
+    <div class="nav"><button type="button" id="prev" aria-label="Pub précédente">‹</button><button type="button" id="next" aria-label="Pub suivante">›</button></div>
+  </div>
+  <div class="ads" id="ads">
+    <figure class="ad">
+      <div class="scr">
+        <img src="img/court-noir.jpg" alt="Joueuse en ensemble Daphné noir sur une piste de padel">
+        <div class="cap" style="top:16px">Outfit check…<br>y ahora, a la pista.</div>
+        <span class="pill" style="top:40%;right:8px">Copas integradas*</span>
+        <span class="pill" style="top:55%;left:8%">Short interior</span>
+        <span class="pill" style="top:64%;left:8px">Bolsillo para la bola</span>
+        <div class="bar"><span>Oferta de enero</span><span class="cta">Comprar</span></div>
+      </div>
+      <figcaption><b>1 · Belle &amp; jouable</b><span class="fmt v">Vidéo IA · 9:16</span></figcaption>
+    </figure>
+    <figure class="ad">
+      <div class="scr">
+        <div class="q" style="left:0;top:0"><img src="img/court-noir.jpg" alt="Daphné noir porté"></div>
+        <div class="q" style="left:50%;top:0"><img src="img/court-lila.jpg" alt="Daphné lila porté" style="object-position:50% 30%"></div>
+        <div class="q" style="left:0;top:50%"><img src="img/court-bleu.jpg" alt="Daphné bleu ciel porté" style="object-position:50% 30%"></div>
+        <div class="q" style="left:50%;top:50%"><img src="img/court-blanc.jpg" alt="Daphné blanc porté"></div>
+        <div class="cap" style="top:12px;font:600 13px Inter,sans-serif">Oferta de enero</div>
+        <div class="cap" style="top:calc(50% - 21px);text-align:center">Lo que compré vs.<br>cómo me queda:</div>
+        <div class="bar"><span>4 colores</span><span class="cta">Comprar</span></div>
+      </div>
+      <figcaption><b>2 · Look complet</b><span class="fmt v">Vidéo · 9:16</span></figcaption>
+    </figure>
+    <figure class="ad">
+      <div class="scr feed" style="background:#d9d6d0">
+        <img src="img/studio-noir.jpg" alt="Packshot de l'ensemble Daphné noir" style="top:14%;height:72%;object-position:50% 18%">
+        <div class="band t">Sin sujetador debajo.<small>El polo ya lo lleva.</small></div>
+        <span class="pill" style="top:30%;right:8px">Copas integradas*</span>
+        <span class="pill" style="top:40%;left:6%">Cuello polo</span>
+        <span class="pill" style="top:55%;right:8px">Falda plisada</span>
+        <span class="pill" style="top:66%;left:6%">Short con bolsillo</span>
+        <div class="band b"><span>Oferta de enero</span><span class="cta">Comprar</span></div>
+      </div>
+      <figcaption><b>3 · Maintien sans soutien-gorge</b><span class="fmt s">Statique · 4:5</span></figcaption>
+    </figure>
+    <figure class="ad">
+      <div class="scr feed">
+        <div class="col" style="left:0;width:50%"><img src="img/court-lila.jpg" alt="Ensemble Daphné lila sur la piste" style="object-position:50% 40%"></div>
+        <div class="col" style="left:50%;width:50%;border-left:2px solid #fff"><img src="img/cafe-lila.jpg" alt="Même ensemble lila au café" style="object-position:50% 35%"></div>
+        <div class="band t" style="text-align:center">Mismo look. Dos planes.</div>
+        <span class="lab" style="top:58px">En la pista</span>
+        <span class="lab" style="top:58px;left:calc(50% + 10px)">En el café</span>
+        <div class="band b"><span>Oferta de enero</span><span class="cta">Comprar</span></div>
+      </div>
+      <figcaption><b>4 · Du terrain au café</b><span class="fmt s">Statique · 4:5</span></figcaption>
+    </figure>
+    <figure class="ad">
+      <div class="scr">
+        <div class="col" style="left:0;width:50%"><img src="img/court-noir-2.jpg" alt="Joueuse en ensemble noir" style="object-position:50% 30%"></div>
+        <div class="col" style="left:50%;width:50%;border-left:2px solid #fff"><img src="img/court-lila.jpg" alt="Sa partenaire en ensemble lila" style="object-position:50% 30%"></div>
+        <div class="cap" style="top:46%;font:600 14px/1.3 Inter,sans-serif;right:auto;max-width:130px">pov: tu pareja de pádel te regala un Daphné</div>
+        <div class="cap" style="bottom:56px;font-size:15px">Ella en lila. Tú en negro.</div>
+        <div class="bar"><span>Oferta de enero</span><span class="cta">Comprar</span></div>
+      </div>
+      <figcaption><b>5 · Cadeau padel partner</b><span class="fmt v">Vidéo IA · 9:16</span></figcaption>
+    </figure>
+  </div>
+  <p class="note">Maquettes indicatives, montées avec les photos du site. Textes en espagnol à faire relire par une personne hispanophone. * « Copas integradas » seulement si la cliente confirme les coussinets et le maintien.</p>
+
+  <h2>1. Ce qu'on a appris</h2>
+  <ul class="facts">
+    <li><b>Le créneau est libre en Espagne.</b> Les pubs padel viennent de revendeurs (Padel Nuestro, Pádel Ibérico, PadelPRO Shop) et de marques de raquettes. Une seule marque espagnole de padel féminin ressort, Velocce, avec 2 pubs actives.</li>
+    <li><b>La beauté décide, si la tenue tient.</b> Vanesa Lorenzo le résume dans ¡Hola! : la fonction et le confort d'abord, « pero también la estética ». C'est aussi ce que dit la fondatrice.</li>
+    <li><b>La peur, c'est la gêne.</b> Le short qui remonte, la ceinture qui roule, la poche trop petite : ce sont les plaintes les plus citées sur les jupes de sport.</li>
+    <li><b>Le padel se vit à plusieurs.</b> On joue à deux contre deux, on prend un verre après : la tenue se voit aussi en dehors de la piste.</li>
+    <li><b>Le prix se défend face au premium.</b> Une jupe Alo seule coûte 64 à 100 €. Daphné, c'est l'ensemble complet pour 79 à 99 €. Face aux jupes de revendeurs à 25–35 €, on vend le look, pas la technique.</li>
+  </ul>
+
+  <h2>2. Les 5 angles du test, et pourquoi ceux-là</h2>
+  <div class="tblw"><table class="stack">
+    <thead><tr><th>#</th><th>Angle</th><th>Ce qu'elle se dit</th><th>La preuve clé</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Belle &amp; jouable</b></td><td>« Je veux être jolie sur la piste, mais il faut que ça tienne. »</td><td>En Espagne, les pubs padel parlent technique et prix ; presque aucune ne parle de beauté</td></tr>
+      <tr><td>2</td><td><b>Look complet</b></td><td>« Je ne sais jamais quoi mettre pour le padel. »</td><td>Polo, jupe, short, poche et pochette : tout est dans l'ensemble. Le look complet porte SET Active et Oceans Apart</td></tr>
+      <tr><td>3</td><td><b>Maintien sans soutien-gorge</b></td><td>« Brassière, top… encore une couche. »</td><td>Le polo a des coussinets : aucune jupe concurrente n'est vendue avec ça</td></tr>
+      <tr><td>4</td><td><b>Du terrain au café</b></td><td>« Après le match, on va prendre un verre. »</td><td>Le padel est social ; les photos piste et café existent déjà sur le site</td></tr>
+      <tr><td>5</td><td><b>Cadeau padel partner</b></td><td>« Je cherche un cadeau qu'elle portera vraiment. »</td><td>Le padel se joue à deux, et l'ensemble existe en 4 coloris</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Cinq raisons différentes : le désir, la simplicité, le confort, l'usage social, l'occasion. Si l'une gagne, on saura quelle raison fait vraiment acheter.</p>
+
+  <h2>3. Le plan</h2>
+  <div class="cards">
+    <div class="card"><h3>La structure</h3><p>1 campagne CBO à 50 € par jour, en Espagne. 5 ad sets, un par angle, avec 8 € minimum chacun. 1 pub par ad set : 5 pubs.</p></div>
+    <div class="card"><h3>Le budget</h3><p>40 € garantis pour que chaque angle ait sa chance, et 10 € que Meta place sur l'angle qui marche. Environ 700 € sur 14 jours.</p></div>
+    <div class="card"><h3>Les règles</h3><p>Jours 1 à 3 : on ne touche à rien. Jour 7 : on coupe un angle sans ajout au panier après 60 € dépensés. Jour 14 : on garde les 2 meilleurs.</p></div>
+  </div>
+
+  <div class="warn">
+    <h3>À régler avant de lancer</h3>
+    <ul>
+      <li><b>L'offre de janvier :</b> prix, livraison offerte dès 70 ou 75 €.</li>
+      <li><b>Les coussinets :</b> amovibles ou intégrés, et le maintien suffit-il pour jouer sans brassière ? Sans réponse, on n'écrit pas « sin sujetador ».</li>
+      <li><b>La pub « Lo que compré vs. cómo me queda » :</b> la référence est une vraie créatrice. Jouée par une personne générée par IA, c'est un faux avis client. À tourner avec une vraie créatrice, ou à reformuler (onglet Production).</li>
+      <li><b>La mention IA</b> sur les pubs générées, imposée par Meta et par le droit européen.</li>
+      <li><b>Le site :</b> page retours (adresse provisoire, Gmail personnel), délai de livraison affiché, fiche et paiement en espagnol.</li>
+      <li><b>Une personne hispanophone</b> pour relire les textes.</li>
+    </ul>
+  </div>
+
+  <h2>4. En réserve pour la suite</h2>
+  <ul class="facts">
+    <li><b>Une marque de padel pensée pour les femmes :</b> « Ellos hacen palas. Nosotras hacemos tu look. »</li>
+    <li><b>Les 4 du groupe, 4 couleurs :</b> une couleur par joueuse.</li>
+    <li><b>Le look d'hiver :</b> Daphné avec la veste Sculpted Zip, si elle est assortie.</li>
+    <li><b>Héra en France</b>, une fois qu'un angle gagnant est trouvé sur Daphné.</li>
+  </ul>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="tab" id="t-plan">
+  <p class="lede">Plan de la première campagne : la structure, les 5 angles, le budget et les pubs, case par case.</p>
+  <nav class="toc" aria-label="Sommaire">
+    <button class="go" data-go="p-schema">1. Le schéma</button>
+    <button class="go" data-go="p-angles">2. Les 5 angles, et pourquoi</button>
+    <button class="go" data-go="p-budget">3. Le budget</button>
+    <button class="go" data-go="p-principe">4. Le principe</button>
+    <button class="go" data-go="p-pubs">5. Les pubs, case par case</button>
+    <button class="go" data-go="p-cal">6. Le calendrier</button>
+  </nav>
+
+  <h2 id="p-schema">1. Le schéma</h2>
+  <div class="camp"><span>Campagne</span><b>CBO, 50 € par jour</b><span>Espagne · femmes 25–50 ans · ciblage large</span></div>
+  <div class="sets" id="sets"></div>
+  <p class="note"><span class="fmt v">Vidéo IA</span> <span class="fmt s">Statique</span> Un angle par ad set, une pub par ad set. Produit : ensemble Daphné. La même offre de janvier termine les 5 pubs.</p>
+
+  <h2 id="p-angles">2. Les 5 angles, et pourquoi on les a choisis</h2>
+  <p class="lede">Un angle, c'est une raison d'acheter. Les 5 ne se chevauchent pas : chacun répond à une envie ou un frein différent.</p>
+  <div id="angles"></div>
+
+  <h2 id="p-budget">3. Le budget</h2>
+  <div class="budget" id="budget"></div>
+  <ul class="facts" style="margin-top:14px">
+    <li><b>40 € garantis :</b> chaque angle a au moins 8 € par jour, donc aucun n'est jugé sans avoir eu sa chance.</li>
+    <li><b>10 € libres :</b> Meta les met sur l'angle qui marche le mieux. C'est le premier signal de ce qui pourra monter en budget.</li>
+    <li><b>Sur 14 jours,</b> 50 € par jour font 700 €, soit environ 140 € par angle : 3,7 fois le CPA max de 38,29 €. Assez pour lire les clics et les paniers, juste pour les achats.</li>
+    <li><b>Ciblage :</b> Espagne, femmes de 25 à 50 ans, audience large, la même dans les 5 ad sets.</li>
+  </ul>
+
+  <h2 id="p-principe">4. Le principe</h2>
+  <div class="cards">
+    <div class="card"><h3>Un ad set, un angle</h3><p>Chaque ad set porte un seul angle. Comparer les ad sets, c'est comparer les angles.</p></div>
+    <div class="card"><h3>Une pub par ad set</h3><p>Avec 8 à 18 € par jour et par ad set, une deuxième pub n'aurait pas assez de budget pour sortir du lot.</p></div>
+    <div class="card"><h3>La même offre partout</h3><p>Même produit, même offre, même page d'arrivée, même ciblage. Seul l'angle change.</p></div>
+  </div>
+  <div class="warn">
+    <h3>Ici, l'angle et le format vont ensemble</h3>
+    <p style="margin:0">Chaque angle a son propre format (vidéo ou statique). Si un angle gagne, on ne saura pas encore si c'est grâce à l'angle ou au format. En semaine 3, on décline le gagnant dans l'autre format pour trancher.</p>
+  </div>
+
+  <h2 id="p-pubs">5. Les pubs, case par case</h2>
+  <div class="tblw"><table class="stack">
+    <thead><tr><th>Angle</th><th>Concept</th><th>Format</th><th>Ce qu'on voit</th><th>Accroche</th></tr></thead>
+    <tbody id="pubs"></tbody>
+  </table></div>
+
+  <h2 id="p-cal">6. Le calendrier</h2>
+  <ul class="cal">
+    <li><b>Avant le lancement</b><span>Offre de janvier, réponse sur les coussinets, corrections du site, relecture en espagnol, production des 5 pubs.</span></li>
+    <li><b>Jours 1 à 3</b><span>On ne touche à rien : Meta apprend.</span></li>
+    <li><b>Jours 4 à 7</b><span>On lit les clics, le coût par ajout au panier, les premiers achats.</span></li>
+    <li><b>Jour 7</b><span>On coupe un angle sans ajout au panier après 60 € dépensés.</span></li>
+    <li><b>Jour 14</b><span>On garde les 2 meilleurs : coût par achat d'abord, coût par ajout au panier si les achats sont trop peu nombreux.</span></li>
+    <li><b>Semaine 3</b><span>On décline les 2 gagnants : l'autre format, puis de nouvelles accroches.</span></li>
+    <li><b>Fin janvier</b><span>Cadeau padel partner pour la Saint-Valentin : avec 10 jours de livraison, les commandes doivent tomber avant le 3 ou 4 février.</span></li>
+  </ul>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section class="tab" id="t-production">
+  <p class="lede">Comment on fabrique les 5 pubs. Tout part des photos produit déjà sur le site : l'IA met en scène, elle ne change jamais la tenue.</p>
+
+  <h2>Les 3 règles de production</h2>
+  <div class="cards">
+    <div class="card"><h3>Le produit ne change jamais</h3><p>Polo court sans manches à col polo, logo doré « Ga » à gauche de la poitrine. Jupe plissée taille haute, bande large avec le logo « Ga ». Short intérieur. 4 coloris exacts : noir, lila, bleu ciel, blanc. Pas de manches, de bretelles ni de texte inventés.</p></div>
+    <div class="card"><h3>L'IA met en scène, elle ne prouve pas</h3><p>Pas de « probado en partido real », pas de « no se sube », pas de fausse cliente qui raconte sa commande. Les annotations ne citent que des caractéristiques vérifiées.</p></div>
+    <div class="card"><h3>On l'annonce</h3><p>Meta ajoute une étiquette « Infos IA » aux pubs détectées comme générées, et depuis le 2 août 2026 l'AI Act européen (article 50) impose de signaler les contenus réalistes générés par IA. On ajoute une mention discrète « Vídeo generado con IA ». À valider avec un juriste.</p></div>
+  </div>
+  <div id="concepts"></div>
+
+  <div class="warn">
+    <h3>À demander à la cliente</h3>
+    <ul>
+      <li>Des packshots nets par coloris : face, dos, détail du logo, intérieur du polo.</li>
+      <li>La pochette cadeau en photo, pour l'angle 5.</li>
+      <li>La veste Sculpted Zip portée avec Daphné, si elle est assortie.</li>
+      <li>Ses polices et ses couleurs exactes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONCURRENTS ============ -->
+<section class="tab" id="t-concurrents">
+  <p class="lede">Ce que font les autres sur Meta, observé le 30 novembre 2026 avec Trendtrack. Une pub qui tourne longtemps n'est pas forcément rentable.</p>
+  <h2>Ce qu'on retient</h2>
+  <ul class="facts">
+    <li><b>Espagne :</b> revendeurs et raquettes, Black Friday, catalogues. Le terrain de la technique et du prix est pris.</li>
+    <li><b>France :</b> les leggings sculptants promettent de transformer le corps (cellulite, centimètres). Luveon passe déjà à « pas de promesse miracle ».</li>
+    <li><b>États-Unis :</b> les marques vendent le look complet en lot, sur un ton léger.</li>
+  </ul>
+  <h2>Les pubs observées</h2>
+  <div class="tblw"><table class="stack">
+    <thead><tr><th>Marque</th><th>Pays</th><th>Ce qu'on voit</th><th>Ce qu'on en tire</th><th>Pub</th></tr></thead>
+    <tbody id="comp"></tbody>
+  </table></div>
+  <h2>Les prix</h2>
+  <div class="tblw"><table>
+    <thead><tr><th>Produit</th><th>Prix observé</th></tr></thead>
+    <tbody>
+      <tr><td>Jupe de tennis Alo seule (Match Point, Grand Slam)</td><td class="n">64 à 100 €</td></tr>
+      <tr><td>Jupes Bullpadel, Drop Shot, Belen Berbel chez Padel Market</td><td class="n">47–54 € barrés, 33–35 € remisés</td></tr>
+      <tr><td>Jupes Velocce</td><td class="n">28 à 35 €</td></tr>
+      <tr><td><b>Ensemble Daphné complet</b> (polo + jupe + short + pochette)</td><td class="n"><b>79 à 99 €</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards" style="margin-top:14px">
+    <div class="card"><h3>On reprend</h3><p>L'essayage face caméra (Oceans Apart), le look complet « déjà choisi » (SET Active), le groupe d'amies (Belar), le ton honnête (Luveon).</p></div>
+    <div class="card"><h3>On laisse</h3><p>Les promesses de corps, les remises à -60 %, le discours technique des revendeurs, la poche et le short présentés comme une nouveauté.</p></div>
+  </div>
+</section>
+
+<!-- ============ REPORTING ============ -->
+<section class="tab" id="t-reporting">
+  <p class="lede">Le suivi du test. Les seuils viennent de la marge de Daphné. Les chiffres que tu saisis restent dans ce navigateur.</p>
+  <div class="kpis">
+    <div class="kpi"><b>38,29 €</b><span>CPA max (rentabilité)</span></div>
+    <div class="kpi"><b>2,06</b><span>ROAS minimum</span></div>
+    <div class="kpi"><b>50 €/jour</b><span>Budget de la campagne</span></div>
+    <div class="kpi"><b>14 jours</b><span>Durée du test</span></div>
+  </div>
+  <h2>Le tableau de suivi</h2>
+  <div class="tblw"><table class="trk">
+    <thead><tr><th>Angle</th><th>Dépense €</th><th>Impressions</th><th>Clics</th><th>Paniers</th><th>Achats</th><th>CA €</th><th>CTR</th><th>Coût/panier</th><th>CPA</th><th>ROAS</th><th>Verdict</th></tr></thead>
+    <tbody id="trk"></tbody>
+  </table></div>
+  <p class="note">Verdict automatique : « Couper » sans panier après 60 € ou sans achat après 96 € (2,5 fois le CPA max) ; « Garder » à partir de 3 achats avec un CPA sous 38,29 € ; « Prometteur » dès qu'un achat sort avec un ROAS au-dessus de 2,06.</p>
+  <button class="btn" id="reset" type="button">Vider le tableau</button>
+  <h2>Ce qu'on regarde, et quand</h2>
+  <div class="tblw"><table class="stack">
+    <thead><tr><th>Moment</th><th>Indicateur</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td>Jours 1 à 3</td><td>Rien</td><td>Meta apprend ; une décision maintenant ne lit que du bruit</td></tr>
+      <tr><td>Jours 4 à 7</td><td>CTR lien, coût par panier</td><td>Les premiers signaux arrivent avant les achats</td></tr>
+      <tr><td>Jour 7</td><td>Paniers à 60 € dépensés</td><td>Un angle qui ne fait pas ajouter au panier ne vendra pas</td></tr>
+      <tr><td>Jour 14</td><td>CPA et ROAS par angle</td><td>On garde les 2 meilleurs face au CPA max de 38,29 €</td></tr>
+      <tr><td>Toujours</td><td>Fréquence</td><td>Au-dessus de 3 sur 7 jours, la pub s'use : il faut une nouvelle accroche</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+<footer><div class="wrap">Sources : dossier client Goddess Active (Brand Bible, recherche marché, recherche clientes, stratégie validés le 30/11/2026). Pubs concurrentes : Trendtrack, 30/11/2026. Photos : site goddessactive.com. Vidéos de référence fournies par Diego.</div></footer>
+
+<script>
+{
+const A=[
+ {t:'Belle & jouable',f:'v',fl:'Vidéo IA',big:'« Guapa en el saque. Guapa en el último punto. »',
+  who:'Les joueuses qui aiment être soignées sur la piste et trouvent les tenues de padel trop « sport ». Scène des pubs : elle se filme au miroir, puis la même tenue en plein jeu.',
+  know:'En Espagne, les pubs padel parlent raquettes, promos et technique. Vanesa Lorenzo résume l\'attente : la fonction et le confort, « pero también la estética ».',
+  show:'L\'ensemble en mouvement, avec 3 annotations : copas integradas, short interior, bolsillo para la bola.',
+  warn:'Vidéo IA = mise en scène. Pas de « probado en partido real » ni de « no se sube » tant que ce n\'est pas vérifié.',
+  hooks:[['Outfit check… y ahora, a la pista.','Outfit check… et maintenant, sur la piste.'],['Guapa en el saque. Guapa en el último punto.','Belle au service. Belle au dernier point.'],['Bonita no significa incómoda.','Jolie ne veut pas dire inconfortable.']],
+  concept:'Outfit check, puis la piste',see:'Le miroir, puis la tenue en action avec 3 annotations'},
+ {t:'Look complet',f:'v',fl:'Vidéo',big:'« Lo que compré vs. cómo me queda. »',
+  who:'Les débutantes et celles qui ne savent jamais quoi mettre. Scène de la pub : elle ouvre le colis, puis enchaîne la tenue dans les 4 coloris.',
+  know:'Les débutantes manquent d\'assurance ; aux États-Unis, SET Active vend le look complet « déjà choisi pour toi ».',
+  show:'Tout ce que contient l\'ensemble : polo, jupe plissée, short intérieur, poche, pochette.',
+  warn:'La référence est une vraie créatrice. Dit par une personne générée par IA, « lo que compré » se présente comme une vraie cliente : c\'est un faux avis client. Deux options dans l\'onglet Production.',
+  hooks:[['Lo que compré vs. cómo me queda:','Ce que j\'ai acheté vs. comment ça me va :'],['Un conjunto. Cero decisiones.','Un ensemble. Zéro décision.'],['4 colores. Así queda cada uno.','4 couleurs. Voilà comment chacune tombe.']],
+  concept:'Ce que j\'ai acheté vs comment ça me va (haul des 4 coloris)',see:'Le colis ouvert, puis la tenue portée dans les 4 coloris, en coupes rapides'},
+ {t:'Maintien sans soutien-gorge',f:'s',fl:'Statique',big:'« Sin sujetador debajo. El polo ya lo lleva. »',
+  who:'Celles qui jouent avec brassière et top, et trouvent ça chaud et encombrant. Scène de la pub : le packshot du polo, annoté.',
+  know:'Aucune jupe de padel concurrente n\'est vendue avec un haut à coussinets : c\'est l\'atout propre à Daphné.',
+  show:'Copas integradas, col polo, jupe plissée, short avec poche, logo doré.',
+  warn:'À confirmer avec la cliente : coussinets amovibles ou intégrés, et maintien suffisant en match. Sinon on écrit seulement « copas integradas ».',
+  hooks:[['Sin sujetador debajo. El polo ya lo lleva.','Pas de soutien-gorge dessous : le polo l\'a déjà.'],['Una capa menos en la pista.','Une couche de moins sur la piste.']],
+  concept:'Packshot produit annoté',see:'Le packshot noir, 4 annotations, l\'offre en bas'},
+ {t:'Du terrain au café',f:'s',fl:'Statique',big:'« Mismo look. Dos planes. »',
+  who:'Celles qui enchaînent le match et le verre entre amies. Scène de la pub : à gauche sur la piste, à droite en terrasse, la même tenue lila.',
+  know:'Le padel est social (Belar Padel Club recrute « chicas de tu nivel »), et le « du sport au café » porte Oceans Apart.',
+  show:'La même tenue dans deux moments de la journée. Les photos existent déjà sur le site.',
+  warn:'Lancement en janvier : prévoir une version avec une couche légère si la veste est assortie.',
+  hooks:[['Mismo look. Dos planes.','Même look. Deux plans.'],['Del último punto al primer café.','Du dernier point au premier café.'],['Sin pasar por casa.','Sans repasser par la maison.']],
+  concept:'Terrain à gauche, café à droite',see:'Image coupée en deux, même tenue lila'},
+ {t:'Cadeau padel partner',f:'v',fl:'Vidéo IA',big:'« pov: tu pareja de pádel te regala un Daphné »',
+  who:'Celles qui cherchent un cadeau pour leur partenaire de jeu, ou qui veulent jouer assorties. Scène de la pub : elle essaie le cadeau au miroir du vestiaire, puis les deux jouent, chacune dans sa couleur.',
+  know:'Le padel se joue en double. En espagnol, « pareja » veut dire à la fois la partenaire de jeu et le couple : le jeu de mots marche tout seul.',
+  show:'Deux coloris côte à côte (noir et lila), la pochette cadeau.',
+  warn:'Lancé début janvier, l\'angle arrive après Noël et les Rois (6 janvier). Sa vraie occasion est la Saint-Valentin : commandes avant le 3 ou 4 février.',
+  hooks:[['pov: tu pareja de pádel te regala un Daphné','pov : ta partenaire de padel t\'offre un Daphné'],['Ella en lila. Tú en negro.','Elle en lila. Toi en noir.'],['Regálaselo a tu pareja… de pádel.','Offre-le à ta partenaire… de padel.']],
+  concept:'POV : ta partenaire de padel t\'offre un Daphné',see:'Essayage au miroir du vestiaire en POV, puis les deux sur la piste en 2 couleurs'}
+];
+const P=[
+ {steps:[['0–2 s','Miroir, elle se filme en ensemble noir','Outfit check…'],['2–4 s','Coupe sur la piste','…y ahora, a la pista.'],['4–11 s','3 plans d\'action : fente, smash, course','Copas integradas · Short interior · Bolsillo para la bola'],['11–15 s','Plan final, logo, offre','Oferta de enero · Comprar']],
+  imgs:['court-noir','court-noir-2','studio-noir'],how:'Images clés avec Nano Banana Pro à partir des photos produit (même modèle, même tenue), puis chaque plan animé 3 à 5 s avec Kling ou Seedance en image vers vidéo. Textes et annotations ajoutés au montage.',risk:'Les plis de la jupe et le logo se déforment dans les mouvements rapides : actions courtes et simples, vérification image par image.'},
+ {steps:[['0–1,5 s','Elle tient le colis Goddess Active ouvert, face caméra','Lo que compré vs.'],['1,5–4 s','Daphné noir : de face, puis de dos en plan large','cómo me queda:'],['4–7 s','Daphné lila : elle tourne, la jupe plissée bouge','cómo me queda:'],['7–10 s','Daphné bleu ciel : un geste de padel, la poche du short','cómo me queda:'],['10–13 s','Daphné blanc : face caméra, sourire','cómo me queda:'],['13–15 s','Les 4 coloris, offre et bouton','Oferta de enero · Comprar']],
+  imgs:['court-noir','court-lila','court-bleu'],how:'<b>Option A, recommandée :</b> une vraie créatrice installée en Espagne reçoit les 4 coloris et se filme comme dans la référence ; l\'IA sert seulement au montage. <b>Option B :</b> l\'IA en voix de marque, « En la web vs. puesto: », sans colis ouvert ni « je ». La promo reste fixée en haut à gauche pendant toute la vidéo.',risk:'Les 4 coloris doivent rester exacts d\'un plan à l\'autre. Plans de dos toujours en pied : la référence zoome sur les fesses, ce que Meta refuse.',
+  ref:{src:'video/ref-look-complet.mp4',name:'Velocity Activewear, haul d\'une créatrice (17 s)',take:'Le colis ouvert en ouverture, « what I bought vs. » puis « how it actually looks on: », une tenue toutes les 2 à 4 secondes, la promo fixe en haut à gauche, un décor de maison en lumière naturelle.',add:'Le padel : un geste de jeu et la poche du short dans chaque tenue. Les 4 coloris de Daphné à la place de 4 produits différents.',leave:'Les gros plans de dos centrés sur les fesses et la tenue en maillot du début.'}},
+ {steps:[['Haut','Titre sur bande noire','Sin sujetador debajo. El polo ya lo lleva.'],['Centre','Packshot noir, 4 annotations reliées par un trait fin','Copas integradas · Cuello polo · Falda plisada · Short con bolsillo'],['Bas','Bande noire avec l\'offre','Oferta de enero · Comprar']],
+  imgs:['studio-noir','detail-short','court-noir'],how:'Photo studio du site, fond nettoyé avec Nano Banana Pro en édition (sans toucher la tenue). Textes et traits posés dans Canva ou Figma pour qu\'ils soient exacts.',risk:'L\'annotation « copas integradas » et le titre dépendent de la réponse de la cliente sur le maintien.'},
+ {steps:[['Haut','Titre centré sur bande noire','Mismo look. Dos planes.'],['Gauche','Ensemble lila sur la piste','En la pista'],['Droite','Même ensemble lila au café','En el café'],['Bas','Offre et bouton','Oferta de enero · Comprar']],
+  imgs:['court-lila','cafe-lila','terrasse-lila'],how:'Deux photos qui existent déjà sur le site, recadrées en 4:5. Nano Banana Pro seulement pour harmoniser la lumière entre les deux moitiés. L\'effort le plus faible des 5.',risk:'Les deux photos doivent montrer exactement le même coloris lila.'},
+ {steps:[['0–4 s','Selfie au miroir du vestiaire du club, en Daphné lila, elle se tourne de profil','pov: tu pareja de pádel te regala un Daphné'],['4–7 s','Elle se retourne : dos en plan large, la jupe plissée bouge, puis elle recule pour se montrer en pied','—'],['7–11 s','Coupe sur la piste : elle et sa partenaire en noir, check','Ella en lila. Tú en negro.'],['11–14 s','Offre et bouton','Oferta de enero · Comprar']],
+  imgs:['court-lila','court-noir-2','cafe-lila-2'],how:'Une image clé Nano Banana Pro (vestiaire, téléphone en main, tenue lila), animée avec Kling ou Seedance. Le plan sur la piste avec deux personnages fixés dès le départ. Le texte « pov » posé au montage, petit et à gauche comme dans la référence.',risk:'Le miroir, le téléphone et les mains sont durs à rendre en IA. Deux personnes et deux coloris à garder identiques.',
+  ref:{src:'video/ref-cadeau.mp4',name:'Essayage « pov » en cabine (11 s)',take:'Le texte « pov: you try the… », le selfie au miroir en un seul plan, la personne qui se tourne (profil, dos, face) puis recule pour se montrer en pied.',add:'Le cadeau dans le texte (« tu pareja de pádel te regala… »), le vestiaire du club à la place de la cabine, et un dernier plan sur la piste avec la partenaire.',leave:'Rien de gênant : les plans restent en pied. On garde ce cadrage.'}}
+];
+const C=[
+ ['Padel Nuestro, Pádel Ibérico, PadelPRO Shop','ES','Black Friday, raquettes, catalogues','Technique et prix sont pris : on n\'y va pas',''],
+ ['Velocce','ES','Padel femme fabriqué en Espagne, 2 pubs actives','Seule marque féminine visible : le créneau est ouvert',''],
+ ['Oysho','ES','Athlètes padel, Madrid Premier Padel, clubs de course','La communauté fonctionne ; à garder pour plus tard','https://medias.trendtrack.io/facebook/video/746f48669f951576381a3f010fb3529f52b79a6777f9f4cb86ba48c6c44b34c3.mp4'],
+ ['Belar Padel Club','ES','« ¿Te falta gente con quien jugar al pádel en Madrid? »','Le padel se vit en groupe : base des angles 4 et 5','https://medias.trendtrack.io/facebook/video/2435c53757a015bb436f362e583f32f16c154e482cee43ee7e83906892ad72b7.mp4'],
+ ['Oceans Apart','DE, FR','Essayage face caméra, ensembles « coffee date », -60 %','Le format essayage et l\'usage café : angles 2 et 4','https://medias.trendtrack.io/facebook/video/4ae7795f1eeeb9707fcf4d54a9814b0188c0293ec5df9180c2670051ca031913.mp4'],
+ ['SET Active','US','« Three pieces. One decision. Already made for you. »','Exactement notre angle 2','https://medias.trendtrack.io/facebook/image/cb0d2a1cbf927af2ef6fc324919bd9d79d20f948268cf8ab6c46932e77195f8c.png'],
+ ['Gold Hinge','US','Sweat + jupe de tennis à 99 $','Le lot comme offre, pour plus tard','https://medias.trendtrack.io/facebook/image/b1ca39745a34de9e0da768f8f31ff4293347cb3115a1564baf52187da2b4c9cf.jpg'],
+ ['Halara','US','Jupe de tennis 2-en-1 à poche','Poche et short sont la norme : pas une nouveauté','https://medias.trendtrack.io/facebook/image/14b79f9b7400c2f56251cd1c05cd4dc75066d0de71cfc87ab69bde1c79ed38df.jpg'],
+ ['Luveon','FR','« Méfiante devant les pubs ? » après des promesses minceur','Le public se méfie : on montre, on ne promet pas','https://medias.trendtrack.io/facebook/video/165a757cc0795d8d3e6de02c6dcd1826c80cd4f06435d9693e72fa377f7315c5.mp4']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('sets').innerHTML=A.map((a,i)=>`<div class="set"><small>Ad set ${i+1}</small><b>${esc(a.t)}</b><span class="min">Minimum 8 € / jour</span><div class="pub ${a.f}">Pub · ${esc(a.fl)}</div></div>`).join('');
+document.getElementById('budget').innerHTML=A.map((a,i)=>`<div class="bx"><b>8 €</b>Angle ${i+1}</div>`).join('')+'<div class="bx free"><b>10 €</b>Libres</div>';
+document.getElementById('angles').innerHTML=A.map((a,i)=>`<article class="angle"><header><span class="chip">${i+1}</span><h3>${esc(a.t)} : ${esc(a.big)}</h3></header><div class="body"><ul><li><b>Pour qui :</b> ${esc(a.who)}</li><li><b>Ce qu'on sait :</b> ${esc(a.know)}</li><li><b>Ce que ça montre du produit :</b> ${esc(a.show)}</li><li><b>Attention :</b> ${esc(a.warn)}</li></ul><p class="hooks"><b>Accroches :</b> ${a.hooks.map(h=>`<q>${esc(h[0])}</q> <i>(${esc(h[1])})</i>`).join(' · ')}</p></div></article>`).join('');
+document.getElementById('pubs').innerHTML=A.map(a=>`<tr><td><b>${esc(a.t)}</b></td><td>${esc(a.concept)}</td><td><span class="fmt ${a.f}">${esc(a.fl)}</span></td><td>${esc(a.see)}</td><td>${esc(a.big)}</td></tr>`).join('');
+document.getElementById('concepts').innerHTML=A.map((a,i)=>{const p=P[i];return `<article class="angle"><header><span class="chip">${i+1}</span><h3>${esc(a.t)} · ${esc(a.concept)} <span class="fmt ${a.f}">${esc(a.fl)}</span></h3></header><div class="body prod"><div><div class="tblw"><table class="stack"><thead><tr><th>Moment</th><th>Ce qu'on voit</th><th>Texte à l'écran</th></tr></thead><tbody>${p.steps.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:12px"><b>Comment on la produit :</b> ${p.how}</p><p><b>Risque :</b> ${esc(p.risk)}</p></div><div>${p.ref?`<video class="refv" src="${esc(p.ref.src)}" controls muted playsinline preload="metadata"></video>`:''}<div class="thumbs">${p.imgs.map(n=>`<img src="img/${n}.jpg" alt="Photo de départ : ${esc(n)}" loading="lazy">`).join('')}</div><small>${p.ref?'Au-dessus : la référence. En dessous : ':''}photos de départ, issues du site</small></div></div>${p.ref?`<div class="body insp"><h3>L'inspiration : ${esc(p.ref.name)}</h3><p><b>On reprend :</b> ${esc(p.ref.take)}</p><p><b>On ajoute :</b> ${esc(p.ref.add)}</p><p><b>On laisse :</b> ${esc(p.ref.leave)}</p></div>`:''}</article>`}).join('');
+document.getElementById('comp').innerHTML=C.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td>${c[4]?`<a href="${esc(c[4])}" target="_blank" rel="noopener">Voir la pub</a>`:'—'}</td></tr>`).join('');
+
+/* tracker */
+const F=['dep','imp','clk','atc','ach','ca'];let st={};
+try{st=JSON.parse(localStorage.getItem('ga-trk')||'{}')}catch(e){st={}}
+const tb=document.getElementById('trk');
+tb.innerHTML=A.map((a,i)=>`<tr data-i="${i}"><td><b>${esc(a.t)}</b></td>${F.map(f=>`<td><input id="t${i}-${f}" inputmode="decimal" aria-label="${esc(a.t)} ${f}" value="${esc(st[i+'-'+f]??'')}"></td>`).join('')}<td class="n" data-o="ctr">—</td><td class="n" data-o="cpatc">—</td><td class="n" data-o="cpa">—</td><td class="n" data-o="roas">—</td><td data-o="v" class="v-wait">—</td></tr>`).join('');
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const eur=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2})+' €';
+const calc=()=>{for(const r of tb.rows){const i=r.dataset.i;const g=f=>num(document.getElementById(`t${i}-${f}`).value);const d=g('dep'),im=g('imp'),cl=g('clk'),at=g('atc'),ac=g('ach'),ca=g('ca');const o=k=>r.querySelector(`[data-o=${k}]`);
+ o('ctr').textContent=im?(cl/im*100).toFixed(2).replace('.',',')+' %':'—';
+ o('cpatc').textContent=at?eur(d/at):'—';
+ o('cpa').textContent=ac?eur(d/ac):'—';
+ o('roas').textContent=d&&ca?(ca/d).toFixed(2).replace('.',','):'—';
+ let v='—',c='v-wait';
+ if(d>0){v='Attendre';if(at===0&&d>=60){v='Couper';c='v-cut'}else if(ac===0&&d>=96){v='Couper';c='v-cut'}else if(ac>=3&&d/ac<=38.29){v='Garder';c='v-keep'}else if(ac>=1&&ca/d>=2.06){v='Prometteur';c='v-keep'}}
+ o('v').textContent=v;o('v').className=c}};
+tb.addEventListener('input',e=>{const m=e.target.id.match(/^t(\d)-(\w+)$/);if(m){st[m[1]+'-'+m[2]]=e.target.value;try{localStorage.setItem('ga-trk',JSON.stringify(st))}catch(err){}}calc()});
+document.getElementById('reset').addEventListener('click',()=>{st={};try{localStorage.removeItem('ga-trk')}catch(e){}for(const inp of tb.querySelectorAll('input'))inp.value='';calc()});
+calc();
+
+/* tabs */
+const tabs=['resume','plan','production','concurrents','reporting'];
+const show=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:'resume';for(const s of document.querySelectorAll('section.tab'))s.classList.toggle('on',s.id==='t-'+t);for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+t)&&a.setAttribute('aria-current','page');if(tabs.includes(h))window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+for(const b of document.querySelectorAll('.go'))b.addEventListener('click',()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth'}));
+
+/* carousel */
+const ads=document.getElementById('ads');
+const step=dir=>{const it=ads.querySelector('.ad');const w=it?it.getBoundingClientRect().width+18:240;ads.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+ads.tabIndex=0;ads.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* theme */
+const tg=document.getElementById('theme');
+const setT=t=>{document.documentElement.dataset.theme=t;tg.setAttribute('aria-checked',String(t==='dark'));try{localStorage.setItem('ga-theme',t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('ga-theme')}catch(e){}
+const cur=document.documentElement.dataset.theme||saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+setT(cur);
+tg.addEventListener('click',()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+}
+</script>
+</body>
+</html>
